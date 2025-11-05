@@ -3,3 +3,6 @@ emails.json
 .DS_Store
 *.log
 .env
+
+# Local Netlify folder
+.netlify
