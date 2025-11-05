@@ -71,7 +71,7 @@ body {
     font-weight: 400;
     line-height: 1.5;
     margin-bottom: 30px;
-    color: #334155;
+    color: #1e293b;
     font-family: 'Inter', sans-serif;
 }
 
@@ -200,25 +200,27 @@ input[type="email"]:focus {
 }
 
 .feature-card {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-radius: 16px;
     padding: 20px 20px;
     transition: all 0.3s ease;
-    border: 1px solid rgba(226, 232, 240, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
     min-height: 140px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 .feature-card:hover {
     transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.8);
-    border-color: #cbd5e1;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
 }
 
 .feature-title {
@@ -267,36 +269,47 @@ input[type="email"]:focus {
     background: white;
     border-radius: 50%;
     box-shadow:
-        100px 200px white,
-        300px 100px white,
-        500px 300px white,
-        700px 150px white,
-        900px 250px white,
-        1100px 100px white,
-        200px 400px white,
-        400px 450px white,
-        600px 350px white,
-        800px 500px white,
-        1000px 400px white,
-        150px 550px white,
-        350px 600px white,
-        550px 650px white,
-        750px 550px white,
-        950px 600px white,
-        1150px 500px white,
-        250px 50px white,
-        450px 150px white,
-        650px 100px white;
-    animation: twinkle 3s infinite ease-in-out alternate;
+        100px 200px 3px rgba(255, 255, 255, 0.9),
+        300px 100px 2px rgba(255, 255, 255, 0.8),
+        500px 300px 4px rgba(255, 255, 255, 1),
+        700px 150px 2px rgba(255, 255, 255, 0.7),
+        900px 250px 3px rgba(255, 255, 255, 0.9),
+        1100px 100px 2px rgba(255, 255, 255, 0.8),
+        200px 400px 4px rgba(255, 255, 255, 1),
+        400px 450px 2px rgba(255, 255, 255, 0.7),
+        600px 350px 3px rgba(255, 255, 255, 0.85),
+        800px 500px 4px rgba(255, 255, 255, 1),
+        1000px 400px 2px rgba(255, 255, 255, 0.75),
+        150px 550px 3px rgba(255, 255, 255, 0.9),
+        350px 600px 2px rgba(255, 255, 255, 0.8),
+        550px 650px 4px rgba(255, 255, 255, 1),
+        750px 550px 2px rgba(255, 255, 255, 0.7),
+        950px 600px 3px rgba(255, 255, 255, 0.9),
+        1150px 500px 2px rgba(255, 255, 255, 0.8),
+        250px 50px 3px rgba(255, 255, 255, 0.85),
+        450px 150px 4px rgba(255, 255, 255, 1),
+        650px 100px 2px rgba(255, 255, 255, 0.75),
+        1200px 300px 3px rgba(255, 255, 255, 0.9),
+        50px 150px 2px rgba(255, 255, 255, 0.7),
+        850px 50px 4px rgba(255, 255, 255, 1),
+        1300px 250px 3px rgba(255, 255, 255, 0.85),
+        400px 200px 2px rgba(255, 255, 255, 0.8);
+    animation: twinkle 2.5s infinite ease-in-out alternate;
 }
 
 .stars::after {
-    animation-delay: 1.5s;
+    animation-delay: 1.25s;
 }
 
 @keyframes twinkle {
-    0% { opacity: 0.3; }
-    100% { opacity: 1; }
+    0% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
 }
 
 .shooting-stars {
@@ -436,6 +449,65 @@ input[type="email"]:focus {
     100% {
         transform: translateY(-400px) translateX(200px) scale(0.5);
         opacity: 0;
+    }
+}
+
+/* Clouds */
+.clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.clouds::before,
+.clouds::after {
+    content: '';
+    position: absolute;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(40px);
+}
+
+.clouds::before {
+    width: 300px;
+    height: 100px;
+    top: 5%;
+    left: 10%;
+    animation: cloudDrift1 60s infinite ease-in-out;
+}
+
+.clouds::after {
+    width: 400px;
+    height: 120px;
+    top: 8%;
+    right: 15%;
+    animation: cloudDrift2 70s infinite ease-in-out;
+}
+
+@keyframes cloudDrift1 {
+    0%, 100% {
+        transform: translateX(0) translateY(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateX(50px) translateY(-10px);
+        opacity: 0.5;
+    }
+}
+
+@keyframes cloudDrift2 {
+    0%, 100% {
+        transform: translateX(0) translateY(0);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translateX(-40px) translateY(10px);
+        opacity: 0.45;
     }
 }
 

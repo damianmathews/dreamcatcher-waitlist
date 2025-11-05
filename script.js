@@ -177,3 +177,48 @@ setInterval(createFloatingParticle, 3000);
 for (let i = 0; i < 5; i++) {
     setTimeout(() => createFloatingParticle(), i * 600);
 }
+
+// Create additional clouds dynamically
+function createCloud() {
+    const cloudsContainer = document.querySelector('.clouds');
+    const cloud = document.createElement('div');
+
+    const size = Math.random() * 200 + 200; // 200-400px wide
+    const height = size * 0.35; // maintain aspect ratio
+
+    cloud.style.position = 'absolute';
+    cloud.style.width = size + 'px';
+    cloud.style.height = height + 'px';
+    cloud.style.background = 'radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12) 0%, transparent 60%)';
+    cloud.style.borderRadius = '50%';
+    cloud.style.filter = 'blur(35px)';
+    cloud.style.top = Math.random() * 20 + '%';
+    cloud.style.left = Math.random() * 80 + '%';
+    cloud.style.opacity = '0';
+    cloud.style.pointerEvents = 'none';
+
+    cloudsContainer.appendChild(cloud);
+
+    const duration = Math.random() * 30 + 50; // 50-80s
+    const moveX = (Math.random() - 0.5) * 60;
+    const moveY = (Math.random() - 0.5) * 20;
+
+    setTimeout(() => {
+        cloud.style.transition = `all ${duration}s ease-in-out infinite`;
+        cloud.style.opacity = '0.35';
+
+        setInterval(() => {
+            const currentTransform = cloud.style.transform;
+            if (currentTransform.includes('translate')) {
+                cloud.style.transform = 'translate(0, 0)';
+            } else {
+                cloud.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        }, duration * 1000);
+    }, 100);
+}
+
+// Create 2-3 additional clouds
+for (let i = 0; i < 2; i++) {
+    setTimeout(() => createCloud(), i * 2000);
+}
