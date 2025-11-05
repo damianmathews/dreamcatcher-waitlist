@@ -62,7 +62,7 @@ body {
     font-family: 'Silkscreen', monospace;
     font-weight: 400;
     font-style: normal;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.05em;
     color: inherit;
 }
 
@@ -71,7 +71,7 @@ body {
     font-weight: 400;
     line-height: 1.5;
     margin-bottom: 30px;
-    color: #475569;
+    color: #334155;
     font-family: 'Inter', sans-serif;
 }
 
