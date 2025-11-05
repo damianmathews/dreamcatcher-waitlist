@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamcatcher - See your dreams. See yourself.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="DAILY.png" alt="Dreamcatcher" class="logo-image">
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1 class="main-heading">
+                See your <span class="special-word">dreams</span>.<br>
+                See <span class="special-word">yourself</span>.
+            </h1>
+            <p class="subheading">
+                Visualize, remember, and understand<br>
+                your subconscious with AI.
+            </p>
+
+            <!-- Email Form -->
+            <form id="waitlist-form" class="email-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="waitlist">
+                <p style="display: none;">
+                    <label>Don't fill this out: <input name="bot-field"></label>
+                </p>
+                <div class="form-group">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Your email"
+                        required
+                        aria-label="Email address"
+                    >
+                    <label for="email" class="required-indicator">*</label>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Join the waitlist
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-message" style="display: none;">
+                <p>✨ Thank you! You're on the waitlist. We'll be in touch soon.</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message" style="display: none;">
+                <p>Something went wrong. Please try again.</p>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="features">
+            <div class="feature-card">
+                <h2 class="feature-title">visualize</h2>
+                <p class="feature-description">
+                    Our <span class="highlight">advanced AI video</span> technology replicates your dream in detail.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h2 class="feature-title">remember</h2>
+                <p class="feature-description">
+                    <span class="highlight">Look back</span> at your most meaningful and memorable dreams.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h2 class="feature-title">understand</h2>
+                <p class="feature-description">
+                    Gain dream insights and <span class="highlight">learn vital patterns</span> about your sleep & self.
+                </p>
+            </div>
+        </div>
+
+        <!-- Starfield Background -->
+        <div class="stars"></div>
+        <div class="shooting-stars"></div>
+
+        <!-- Aurora Waves -->
+        <div class="aurora-wave"></div>
+        <div class="aurora-wave aurora-wave-2"></div>
+
+        <!-- Floating Particles -->
+        <div class="particles"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
